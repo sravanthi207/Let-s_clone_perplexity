@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot Frontend - Perplexity Inspiration</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <button class="sidebar-btn search-btn">
+                    <i data-lucide="search"></i>
+                    <span>Search</span>
+                </button>
+                <button class="sidebar-btn sidebar-active">
+                    <i data-lucide="monitor"></i>
+                    <span>Computer</span>
+                </button>
+                
+                <div class="sidebar-spacer"></div>
+
+                <button id="new-thread-btn" class="sidebar-btn new-thread-btn">
+                    <i data-lucide="plus"></i>
+                    <span>New thread</span>
+                </button>
+                
+                <nav class="sidebar-nav">
+                    <button class="sidebar-nav-btn"><i data-lucide="history"></i><span>History</span></button>
+                    <button class="sidebar-nav-btn"><i data-lucide="library"></i><span>Discover</span></button>
+                    <button class="sidebar-nav-btn"><i data-lucide="layout-grid"></i><span>Spaces</span></button>
+                    <button class="sidebar-nav-btn"><i data-lucide="line-chart"></i><span>Finance</span></button>
+                    <button class="sidebar-nav-btn"><i data-lucide="heart"></i><span>Health</span></button>
+                    <button class="sidebar-nav-btn"><i data-lucide="more-horizontal"></i><span>More</span></button>
+                    <div style="border-top: 1px solid var(--border-color); margin: 8px 12px;"></div>
+                    <button id="validator-mode-btn" class="sidebar-nav-btn validator-btn">
+                        <i data-lucide="shield-check"></i>
+                        <span>Startup Validator</span>
+                    </button>
+                </nav>
+
+                <div class="recent-threads-section">
+                    <h3 class="recent-header">Recent</h3>
+                    <ul id="recent-threads-list" class="recent-threads-list">
+                        <!-- Dynamic threads will load here -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="sidebar-bottom">
+                <button class="sidebar-nav-btn signin-btn">
+                    <div class="signin-avatar"><i data-lucide="user"></i></div>
+                    <span>Sign In</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-view">
+            <div class="container">
+                <!-- Logo Section -->
+                <header class="header">
+                    <h1 class="logo">perplexity</h1>
+                </header>
+
+                <!-- Command Input Section -->
+                <main class="main-content">
+                    <!-- Chat History Area -->
+                    <div id="chat-history" class="chat-history"></div>
+
+                    <div class="search-section">
+                        <!-- Validation Form (Hidden by default) -->
+                        <div id="validation-container" class="validation-container" style="display: none;">
+                            <div class="validation-form-card">
+                                <h2 class="form-title">Startup Validation Report</h2>
+                                <p class="form-subtitle">Enter your business details for a deep, data-backed analysis.</p>
+                                
+                                <div class="form-group">
+                                    <label for="v-idea">Business Idea</label>
+                                    <textarea id="v-idea" placeholder="What product or service are you building?" rows="2"></textarea>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="v-city">Target City/Region</label>
+                                        <input type="text" id="v-city" placeholder="e.g. Bangalore, PAN India">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="v-segment">Target Segment</label>
+                                        <input type="text" id="v-segment" placeholder="e.g. Gen Z, SMBs">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="v-budget">Starting Budget (₹)</label>
+                                    <input type="number" id="v-budget" placeholder="e.g. 500000">
+                                </div>
+                                
+                                <div class="form-actions">
+                                    <button id="run-validation-btn" class="primary-btn">
+                                        <i data-lucide="zap"></i>
+                                        <span>Generate Full Report</span>
+                                    </button>
+                                    <button id="back-to-chat-btn" class="secondary-btn">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="main-input-wrapper" class="input-wrapper">
+                            <textarea id="main-input" placeholder="Type @ for connectors and sources" rows="1"></textarea>
+                            
+                            <!-- Source Indicators (PDF) -->
+                            <div class="source-indicators">
+                                <div id="file-indicator" class="source-tag" style="display: none;">
+                                    <i data-lucide="file-text"></i>
+                                    <span id="file-name">filename.pdf</span>
+                                    <button id="remove-file" class="remove-source-btn">&times;</button>
+                                </div>
+                            </div>
+
+                            <div class="toolbar">
+                                <div class="toolbar-left">
+                                    <input type="file" id="pdf-upload" accept=".pdf" style="display: none;">
+                                    <button id="upload-trigger" class="icon-btn" title="Upload PDF"><i data-lucide="plus"></i></button>
+                                    <button class="pill-btn computer-pill" title="Toggle Search">
+                                        <i data-lucide="monitor"></i>
+                                        <span>Computer</span>
+                                        <i data-lucide="plus" class="small-icon"></i>
+                                    </button>
+                                </div>
+                                <div class="toolbar-right">
+                                    <div class="model-dropdown">
+                                        <span>Model</span>
+                                        <i data-lucide="chevron-down"></i>
+                                    </div>
+                                    <button class="icon-btn"><i data-lucide="mic"></i></button>
+                                    <button id="send-btn" class="icon-btn audio-btn" title="Send message"><i data-lucide="arrow-up"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Section -->
+                    <section class="suggestions-section">
+                        <div class="suggestions-card">
+                            <div class="card-header">
+                                <i data-lucide="monitor" class="header-icon"></i>
+                                <span>Try Computer</span>
+                            </div>
+                            
+                            <div class="chips-container">
+                                <button class="chip active">
+                                    <i data-lucide="layout-list"></i>
+                                    <span>Organise my life</span>
+                                </button>
+                                <button class="chip">
+                                    <i data-lucide="eye"></i>
+                                    <span>Monitor the situation</span>
+                                </button>
+                                <button class="chip">
+                                    <i data-lucide="code"></i>
+                                    <span>Create a prototype</span>
+                                </button>
+                                <button class="chip">
+                                    <i data-lucide="briefcase"></i>
+                                    <span>Build a business plan</span>
+                                </button>
+                            </div>
+
+                            <ul class="prompt-list">
+                                <li class="prompt-item">Plan a trip with full itinerary and bookings</li>
+                                <li class="prompt-item">Build a personal CRM to track my network</li>
+                                <li class="prompt-item">Prepare me for an upcoming meeting</li>
+                                <li class="prompt-item">Triage my inbox and draft responses</li>
+                                <li class="prompt-item">Redesign my schedule around priorities</li>
+                            </ul>
+                        </div>
+                    </section>
+                </main>
+            </div> <!-- End container -->
+        </main> <!-- End main-view -->
+    </div> <!-- End app-layout -->
+
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
