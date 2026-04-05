@@ -1,0 +1,7 @@
+flask
+flask-cors
+google-generativeai
+python-dotenv
+PyPDF2
+crawl4ai
+duckduckgo-search
