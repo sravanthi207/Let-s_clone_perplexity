@@ -35,7 +35,7 @@ def serve_static(filename):
     return send_from_directory('.', filename)
 
 # Configure Gemini with the provided API key
-API_KEY = "AIzaSyDzPATsrGSPZDAIAY71IX6OLVXwdeNiJEM"
+API_KEY = ""
 genai.configure(api_key=API_KEY)
 
 # Use Gemini 2.5 Flash
